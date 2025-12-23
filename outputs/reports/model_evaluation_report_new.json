@@ -1,0 +1,243 @@
+{
+  "timestamp": "2025-12-23T11:28:17.361380",
+  "config": {
+    "random_state": 42,
+    "test_size": 0.2,
+    "val_size": 0.1,
+    "use_smote": true
+  },
+  "data_info": {
+    "total_samples": 5607447,
+    "train_samples": 7378690,
+    "val_samples": 560745,
+    "test_samples": 1121490,
+    "n_features": 50,
+    "positive_ratio": 0.06009026924373962
+  },
+  "models": {
+    "xgboost": {
+      "validation_metrics": {
+        "accuracy": 0.9277924903476625,
+        "precision": 0.3923444976076555,
+        "recall": 0.36747291883068706,
+        "f1_score": 0.3795016397462225,
+        "auc_roc": 0.7330418368631286,
+        "ap_score": 0.2801434183866175,
+        "threshold": 0.6626588702201843,
+        "best_threshold": 0.6626588702201843
+      },
+      "test_metrics": {
+        "accuracy": 0.9273939134544222,
+        "precision": 0.3899517029417299,
+        "recall": 0.3690106987579944,
+        "f1_score": 0.37919230270731835,
+        "auc_roc": 0.7340467453244238,
+        "ap_score": 0.27923813555647276,
+        "threshold": 0.6626588702201843
+      },
+      "feature_importance": [
+        {
+          "feature": "is_high_activity",
+          "importance": 0.10148986428976059
+        },
+        {
+          "feature": "activity_score",
+          "importance": 0.07504810392856598
+        },
+        {
+          "feature": "unique_content_count",
+          "importance": 0.05960829555988312
+        },
+        {
+          "feature": "relation_diversity",
+          "importance": 0.04463682696223259
+        },
+        {
+          "feature": "relation_type_3_ratio",
+          "importance": 0.04153113812208176
+        },
+        {
+          "feature": "target_repeat_rate",
+          "importance": 0.03971356898546219
+        },
+        {
+          "feature": "gender",
+          "importance": 0.037302758544683456
+        },
+        {
+          "feature": "relation_type_1_ratio",
+          "importance": 0.02954096905887127
+        },
+        {
+          "feature": "avg_neighbor_degree",
+          "importance": 0.02923835627734661
+        },
+        {
+          "feature": "relation_type_0_ratio",
+          "importance": 0.028025971725583076
+        },
+        {
+          "feature": "out_degree",
+          "importance": 0.02767185866832733
+        },
+        {
+          "feature": "actions_per_content",
+          "importance": 0.026779083535075188
+        },
+        {
+          "feature": "behavior_type_3_ratio",
+          "importance": 0.026712441816926003
+        },
+        {
+          "feature": "relation_type_2_ratio",
+          "importance": 0.02621474489569664
+        },
+        {
+          "feature": "unique_target_count",
+          "importance": 0.025669986382126808
+        },
+        {
+          "feature": "relation_type_4_ratio",
+          "importance": 0.023355958983302116
+        },
+        {
+          "feature": "behavior_type_4_ratio",
+          "importance": 0.022830991074442863
+        },
+        {
+          "feature": "behavior_type_5_ratio",
+          "importance": 0.021915655583143234
+        },
+        {
+          "feature": "is_young",
+          "importance": 0.021623438224196434
+        },
+        {
+          "feature": "relation_type_5_ratio",
+          "importance": 0.019865600392222404
+        },
+        {
+          "feature": "behavior_type_5_count",
+          "importance": 0.019714688882231712
+        },
+        {
+          "feature": "relation_type_2_count",
+          "importance": 0.019143110141158104
+        },
+        {
+          "feature": "core_number",
+          "importance": 0.018134912475943565
+        },
+        {
+          "feature": "behavior_type_6_count",
+          "importance": 0.017746569588780403
+        },
+        {
+          "feature": "behavior_concentration",
+          "importance": 0.016048094257712364
+        },
+        {
+          "feature": "relation_type_0_count",
+          "importance": 0.015378718264400959
+        },
+        {
+          "feature": "relation_type_1_count",
+          "importance": 0.014521973207592964
+        },
+        {
+          "feature": "relation_type_5_count",
+          "importance": 0.014358201995491982
+        },
+        {
+          "feature": "age_group",
+          "importance": 0.014125567860901356
+        },
+        {
+          "feature": "total_actions",
+          "importance": 0.013912026770412922
+        },
+        {
+          "feature": "relation_type_3_count",
+          "importance": 0.01292156707495451
+        },
+        {
+          "feature": "behavior_type_4_count",
+          "importance": 0.01279822364449501
+        },
+        {
+          "feature": "relation_type_4_count",
+          "importance": 0.011955657973885536
+        },
+        {
+          "feature": "behavior_type_3_count",
+          "importance": 0.011402525939047337
+        },
+        {
+          "feature": "behavior_type_6_ratio",
+          "importance": 0.01066358108073473
+        },
+        {
+          "feature": "total_degree",
+          "importance": 0.009502517059445381
+        },
+        {
+          "feature": "in_degree",
+          "importance": 0.008837230503559113
+        },
+        {
+          "feature": "age",
+          "importance": 0.008709239773452282
+        },
+        {
+          "feature": "degree_ratio",
+          "importance": 0.005544582381844521
+        },
+        {
+          "feature": "community_size",
+          "importance": 0.005024703685194254
+        },
+        {
+          "feature": "behavior_entropy",
+          "importance": 0.004197043366730213
+        },
+        {
+          "feature": "top_behavior_ratio",
+          "importance": 0.002493118168786168
+        },
+        {
+          "feature": "pagerank",
+          "importance": 0.0023519936949014664
+        },
+        {
+          "feature": "behavior_type_2_count",
+          "importance": 0.00042268625111319125
+        },
+        {
+          "feature": "behavior_type_1_count",
+          "importance": 0.0003773136413656175
+        },
+        {
+          "feature": "betweenness",
+          "importance": 0.00032949683372862637
+        },
+        {
+          "feature": "behavior_type_2_ratio",
+          "importance": 0.0003201516519766301
+        },
+        {
+          "feature": "behavior_type_1_ratio",
+          "importance": 0.00028884236235171556
+        },
+        {
+          "feature": "clustering_coef",
+          "importance": 0.0
+        },
+        {
+          "feature": "triangles",
+          "importance": 0.0
+        }
+      ]
+    }
+  },
+  "best_model": "xgboost"
+}

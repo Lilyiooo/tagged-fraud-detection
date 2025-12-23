@@ -25,6 +25,11 @@ ENV/
 # Project outputs / artifacts
 outputs/
 
+# Allow small JSON reports to be shared/reviewed
+!outputs/
+!outputs/reports/
+!outputs/reports/*.json
+
 # Data (large / generated)
 data/
 

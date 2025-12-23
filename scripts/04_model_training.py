@@ -72,6 +72,34 @@ def parse_args():
         help='随机种子 (默认: 42)'
     )
 
+    parser.add_argument(
+        '--xgb-search',
+        action='store_true',
+        default=False,
+        help='是否对XGBoost进行小范围超参搜索 (默认: False)'
+    )
+
+    parser.add_argument(
+        '--xgb-search-sample-size',
+        type=int,
+        default=200000,
+        help='XGBoost超参搜索使用的训练子样本数 (默认: 200000)'
+    )
+
+    parser.add_argument(
+        '--xgb-search-iter',
+        type=int,
+        default=20,
+        help='XGBoost超参搜索迭代次数 (默认: 20)'
+    )
+
+    parser.add_argument(
+        '--xgb-search-cv',
+        type=int,
+        default=3,
+        help='XGBoost超参搜索交叉验证折数 (默认: 3)'
+    )
+
     return parser.parse_args()
 
 
@@ -130,6 +158,7 @@ def main():
     print(f"  测试集比例: {args.test_size}")
     print(f"  验证集比例: {args.val_size}")
     print(f"  SMOTE过采样: {args.use_smote}")
+    print(f"  XGBoost超参搜索: {args.xgb_search}")
     print()
 
     # ====================
@@ -171,7 +200,22 @@ def main():
         print('='*60)
 
         if model_name == 'xgboost':
-            model = trainer.train_xgboost(X_train, y_train, X_val, y_val)
+            xgb_search_info = None
+            xgb_params = None
+            if args.xgb_search:
+                print("开始XGBoost小范围超参搜索...")
+                xgb_search_info = trainer.tune_xgboost(
+                    X_train,
+                    y_train,
+                    sample_size=args.xgb_search_sample_size,
+                    n_iter=args.xgb_search_iter,
+                    cv=args.xgb_search_cv
+                )
+                xgb_params = xgb_search_info.get('best_params')
+                print(f"✓ 搜索完成 best_score(F1 CV): {xgb_search_info.get('best_score'):.4f}")
+                print(f"✓ best_params: {xgb_params}")
+
+            model = trainer.train_xgboost(X_train, y_train, X_val, y_val, xgb_params=xgb_params)
         elif model_name == 'lightgbm':
             model = trainer.train_lightgbm(X_train, y_train, X_val, y_val)
         elif model_name == 'random_forest':
@@ -209,7 +253,8 @@ def main():
         results[model_name] = {
             'validation_metrics': val_metrics,
             'test_metrics': test_metrics,
-            'feature_importance': feature_importance.to_dict('records') if feature_importance is not None else None
+            'feature_importance': feature_importance.to_dict('records') if feature_importance is not None else None,
+            'search_info': xgb_search_info if model_name == 'xgboost' else None
         }
 
         # 保存模型
@@ -242,22 +287,27 @@ def main():
             best_f1 = f1
             best_model_name = model_name
 
-    # 保存JSON报告
+    # 保存评估报告到JSON
     report = {
         'timestamp': datetime.now().isoformat(),
         'config': {
             'random_state': args.random_state,
             'test_size': args.test_size,
             'val_size': args.val_size,
-            'use_smote': args.use_smote
+            'use_smote': args.use_smote,
+            'xgb_search': args.xgb_search,
+            'xgb_search_sample_size': args.xgb_search_sample_size,
+            'xgb_search_iter': args.xgb_search_iter,
+            'xgb_search_cv': args.xgb_search_cv
         },
+        'training_info': getattr(trainer, 'data_prep_info', {}),
         'data_info': {
-            'total_samples': int(len(features_df)),
-            'train_samples': int(len(X_train)),
-            'val_samples': int(len(X_val)),
-            'test_samples': int(len(X_test)),
-            'n_features': int(X_train.shape[1]),
-            'positive_ratio': float((features_df['label'] == 1).mean())
+            'total_samples': len(features_df),
+            'train_samples': len(X_train),
+            'val_samples': len(X_val),
+            'test_samples': len(X_test),
+            'n_features': X_train.shape[1],
+            'positive_ratio': float(y_train.mean())
         },
         'models': results,
         'best_model': best_model_name

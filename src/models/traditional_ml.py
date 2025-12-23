@@ -5,13 +5,14 @@
 
 import numpy as np
 import pandas as pd
-from sklearn.model_selection import train_test_split, GridSearchCV
+from sklearn.model_selection import train_test_split, GridSearchCV, RandomizedSearchCV, StratifiedKFold
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.metrics import (
     accuracy_score, precision_score, recall_score, f1_score,
     roc_auc_score, average_precision_score, classification_report,
     confusion_matrix, precision_recall_curve
 )
+from sklearn.metrics import make_scorer
 from imblearn.over_sampling import SMOTE
 import xgboost as xgb
 import lightgbm as lgb
@@ -37,6 +38,7 @@ class TraditionalMLModels:
         self.models = {}
         self.best_model = None
         self.feature_names = None
+        self.data_prep_info = {}
 
     def prepare_data(self, features_df, test_size=0.2, val_size=0.1, use_smote=True):
         """
@@ -85,6 +87,16 @@ class TraditionalMLModels:
         logger.info(f"验证集: {len(X_val)} 样本")
         logger.info(f"测试集: {len(X_test)} 样本")
 
+        train_pos = int(y_train.sum())
+        train_neg = int((y_train == 0).sum())
+        base_scale_pos_weight = float(train_neg / train_pos) if train_pos > 0 else 1.0
+        self.data_prep_info = {
+            'use_smote': bool(use_smote),
+            'train_pos_before_smote': train_pos,
+            'train_neg_before_smote': train_neg,
+            'scale_pos_weight': 1.0 if use_smote else base_scale_pos_weight
+        }
+
         # SMOTE过采样 (只对训练集)
         if use_smote:
             logger.info("应用SMOTE过采样...")
@@ -98,7 +110,69 @@ class TraditionalMLModels:
 
         return X_train, X_val, X_test, y_train, y_val, y_test
 
-    def train_xgboost(self, X_train, y_train, X_val=None, y_val=None):
+    def tune_xgboost(self, X_train, y_train, sample_size=200000, n_iter=20, cv=3):
+        X_sub, y_sub = X_train, y_train
+
+        n_total = len(X_train)
+        if sample_size is not None and sample_size > 0 and n_total > sample_size:
+            frac = float(sample_size) / float(n_total)
+            X_sub, _, y_sub, _ = train_test_split(
+                X_train,
+                y_train,
+                train_size=frac,
+                stratify=y_train,
+                random_state=self.random_state
+            )
+
+        pos = int((y_sub == 1).sum())
+        neg = int((y_sub == 0).sum())
+        scale_pos_weight = float(neg / pos) if pos > 0 else 1.0
+
+        base_params = {
+            'objective': 'binary:logistic',
+            'random_state': self.random_state,
+            'n_jobs': -1,
+            'eval_metric': 'aucpr',
+            'n_estimators': 500,
+            'scale_pos_weight': scale_pos_weight
+        }
+
+        model = xgb.XGBClassifier(**base_params)
+
+        param_distributions = {
+            'max_depth': [4, 5, 6],
+            'min_child_weight': [5, 10, 20],
+            'subsample': [0.7, 0.85, 0.95],
+            'colsample_bytree': [0.7, 0.85, 0.95],
+            'gamma': [0.0, 0.1, 0.3],
+            'reg_alpha': [0.0, 0.1, 1.0],
+            'reg_lambda': [1.0, 5.0, 10.0],
+            'learning_rate': [0.03, 0.05, 0.1]
+        }
+
+        scorer = make_scorer(f1_score, zero_division=0)
+        splitter = StratifiedKFold(n_splits=int(cv), shuffle=True, random_state=self.random_state)
+
+        search = RandomizedSearchCV(
+            estimator=model,
+            param_distributions=param_distributions,
+            n_iter=int(n_iter),
+            scoring=scorer,
+            cv=splitter,
+            verbose=1,
+            n_jobs=-1,
+            random_state=self.random_state
+        )
+
+        search.fit(X_sub, y_sub)
+        return {
+            'best_params': search.best_params_,
+            'best_score': float(search.best_score_),
+            'sample_size': int(len(X_sub)),
+            'scale_pos_weight': float(scale_pos_weight)
+        }
+
+    def train_xgboost(self, X_train, y_train, X_val=None, y_val=None, xgb_params=None):
         """
         训练XGBoost模型
 
@@ -113,8 +187,15 @@ class TraditionalMLModels:
         """
         logger.info("训练XGBoost模型...")
 
-        # 计算类别权重
-        scale_pos_weight = (y_train == 0).sum() / (y_train == 1).sum()
+        scale_pos_weight = None
+        if isinstance(self.data_prep_info, dict) and 'scale_pos_weight' in self.data_prep_info:
+            scale_pos_weight = float(self.data_prep_info['scale_pos_weight'])
+        else:
+            pos = int((y_train == 1).sum())
+            neg = int((y_train == 0).sum())
+            scale_pos_weight = float(neg / pos) if pos > 0 else 1.0
+
+        logger.info(f"XGBoost scale_pos_weight: {scale_pos_weight:.6f}")
 
         params = {
             'max_depth': 8,
@@ -130,18 +211,18 @@ class TraditionalMLModels:
             'reg_lambda': 1.0,
             'random_state': self.random_state,
             'n_jobs': -1,
-            'eval_metric': 'logloss'
+            'eval_metric': 'aucpr'
         }
 
-        # 使用early stopping
+        if isinstance(xgb_params, dict) and len(xgb_params) > 0:
+            params.update(xgb_params)
+
         if X_val is not None and y_val is not None:
-            eval_set = [(X_train, y_train), (X_val, y_val)]
             model = xgb.XGBClassifier(**params)
-            model.fit(
-                X_train, y_train,
-                eval_set=eval_set,
-                verbose=False
-            )
+            try:
+                model.fit(X_train, y_train, eval_set=[(X_val, y_val)], verbose=False)
+            except TypeError:
+                model.fit(X_train, y_train)
         else:
             model = xgb.XGBClassifier(**params)
             model.fit(X_train, y_train)

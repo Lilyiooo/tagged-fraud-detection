@@ -1,0 +1,364 @@
+{
+  "timestamp": "2025-12-23T00:53:36.171526",
+  "n_users": 5607447,
+  "n_features": 51,
+  "feature_list": [
+    "gender",
+    "age",
+    "age_group",
+    "activity_score",
+    "is_young",
+    "is_high_activity",
+    "in_degree",
+    "out_degree",
+    "total_degree",
+    "degree_ratio",
+    "pagerank",
+    "clustering_coef",
+    "triangles",
+    "core_number",
+    "avg_neighbor_degree",
+    "betweenness",
+    "community_size",
+    "behavior_type_1_count",
+    "behavior_type_2_count",
+    "behavior_type_3_count",
+    "behavior_type_4_count",
+    "behavior_type_5_count",
+    "behavior_type_6_count",
+    "relation_type_0_count",
+    "relation_type_1_count",
+    "relation_type_2_count",
+    "relation_type_3_count",
+    "relation_type_4_count",
+    "relation_type_5_count",
+    "unique_content_count",
+    "unique_target_count",
+    "total_actions",
+    "behavior_type_1_ratio",
+    "behavior_type_2_ratio",
+    "behavior_type_3_ratio",
+    "behavior_type_4_ratio",
+    "behavior_type_5_ratio",
+    "behavior_type_6_ratio",
+    "relation_type_0_ratio",
+    "relation_type_1_ratio",
+    "relation_type_2_ratio",
+    "relation_type_3_ratio",
+    "relation_type_4_ratio",
+    "relation_type_5_ratio",
+    "actions_per_content",
+    "behavior_entropy",
+    "top_behavior_ratio",
+    "target_repeat_rate",
+    "behavior_concentration",
+    "relation_diversity"
+  ],
+  "label_distribution": {
+    "normal": 5270494,
+    "bot": 336953,
+    "bot_ratio": 0.06009026924373962
+  },
+  "feature_summary": {
+    "gender": {
+      "mean": 0.6756992977374552,
+      "std": 0.468113016111407,
+      "min": 0.0,
+      "max": 1.0
+    },
+    "age": {
+      "mean": 30.108022420898493,
+      "std": 11.67313811693975,
+      "min": 10.0,
+      "max": 70.0
+    },
+    "age_group": {
+      "mean": 1.046228524317751,
+      "std": 1.1199653034571713,
+      "min": 0.0,
+      "max": 5.0
+    },
+    "activity_score": {
+      "mean": 0.39251186859189235,
+      "std": 0.3176821475652603,
+      "min": 0.0,
+      "max": 1.0
+    },
+    "is_young": {
+      "mean": 0.4069413406849855,
+      "std": 0.4912638079135375,
+      "min": 0.0,
+      "max": 1.0
+    },
+    "is_high_activity": {
+      "mean": 0.22132835138700374,
+      "std": 0.41514111214601,
+      "min": 0.0,
+      "max": 1.0
+    },
+    "in_degree": {
+      "mean": 0.443535177416746,
+      "std": 3.653605758956404,
+      "min": 0.0,
+      "max": 1555.0
+    },
+    "out_degree": {
+      "mean": 0.443535177416746,
+      "std": 0.7129834850854937,
+      "min": 0.0,
+      "max": 21.0
+    },
+    "total_degree": {
+      "mean": 0.887070354833492,
+      "std": 3.72274068658343,
+      "min": 0.0,
+      "max": 1555.0
+    },
+    "degree_ratio": {
+      "mean": 0.426553656405945,
+      "std": 0.6999341822361917,
+      "min": 0.0,
+      "max": 21.0
+    },
+    "pagerank": {
+      "mean": 1.7833427583004814e-07,
+      "std": 1.1175849422589004e-06,
+      "min": 0.0,
+      "max": 0.0004764425981666157
+    },
+    "clustering_coef": {
+      "mean": 6.353641082600624e-08,
+      "std": 0.0001409890647725787,
+      "min": 0.0,
+      "max": 0.3333333333333333
+    },
+    "triangles": {
+      "mean": 5.350028274899433e-07,
+      "std": 0.0007314387443055103,
+      "min": 0.0,
+      "max": 1.0
+    },
+    "core_number": {
+      "mean": 0.49800773863756537,
+      "std": 0.6654054442983173,
+      "min": 0.0,
+      "max": 3.0
+    },
+    "avg_neighbor_degree": {
+      "mean": 0.15731258994615951,
+      "std": 0.4530873351760746,
+      "min": 0.0,
+      "max": 17.0
+    },
+    "betweenness": {
+      "mean": 1.093658689185873e-13,
+      "std": 1.3716154006397569e-11,
+      "min": 0.0,
+      "max": 8.855787921587381e-09
+    },
+    "community_size": {
+      "mean": 1938.0857019246014,
+      "std": 6778.441754709133,
+      "min": 0.0,
+      "max": 62846.0
+    },
+    "behavior_type_1_count": {
+      "mean": 0.0027306544315086707,
+      "std": 0.10051204949348945,
+      "min": 0.0,
+      "max": 10.0
+    },
+    "behavior_type_2_count": {
+      "mean": 0.005198444140443949,
+      "std": 0.1792888319743055,
+      "min": 0.0,
+      "max": 15.0
+    },
+    "behavior_type_3_count": {
+      "mean": 0.07166630375641535,
+      "std": 0.26768960484113036,
+      "min": 0.0,
+      "max": 4.0
+    },
+    "behavior_type_4_count": {
+      "mean": 0.10165071555736506,
+      "std": 0.3192538934382339,
+      "min": 0.0,
+      "max": 5.0
+    },
+    "behavior_type_5_count": {
+      "mean": 0.08611530345271208,
+      "std": 0.2937529690166529,
+      "min": 0.0,
+      "max": 4.0
+    },
+    "behavior_type_6_count": {
+      "mean": 0.17612417914962014,
+      "std": 0.41999024529786533,
+      "min": 0.0,
+      "max": 5.0
+    },
+    "relation_type_0_count": {
+      "mean": 0.04392712048816511,
+      "std": 0.2112786481389677,
+      "min": 0.0,
+      "max": 6.0
+    },
+    "relation_type_1_count": {
+      "mean": 0.042986228848886136,
+      "std": 0.20909495711077067,
+      "min": 0.0,
+      "max": 7.0
+    },
+    "relation_type_2_count": {
+      "mean": 0.04456965888398053,
+      "std": 0.21271885173652874,
+      "min": 0.0,
+      "max": 6.0
+    },
+    "relation_type_3_count": {
+      "mean": 0.04178586083827453,
+      "std": 0.20623425216206173,
+      "min": 0.0,
+      "max": 5.0
+    },
+    "relation_type_4_count": {
+      "mean": 0.04193869331266083,
+      "std": 0.20650527018170925,
+      "min": 0.0,
+      "max": 5.0
+    },
+    "relation_type_5_count": {
+      "mean": 0.045119285122088536,
+      "std": 0.21398918440550604,
+      "min": 0.0,
+      "max": 7.0
+    },
+    "unique_content_count": {
+      "mean": 0.4435385657679867,
+      "std": 0.7130055138693357,
+      "min": 0.0,
+      "max": 21.0
+    },
+    "unique_target_count": {
+      "mean": 0.443535177416746,
+      "std": 0.7129834850854937,
+      "min": 0.0,
+      "max": 21.0
+    },
+    "total_actions": {
+      "mean": 0.44354338079343414,
+      "std": 0.7130764244181528,
+      "min": 0.0,
+      "max": 21.0
+    },
+    "behavior_type_1_ratio": {
+      "mean": 0.0003248927220781853,
+      "std": 0.011633386731935367,
+      "min": 0.0,
+      "max": 1.0
+    },
+    "behavior_type_2_ratio": {
+      "mean": 0.0006178999237988291,
+      "std": 0.020345763251481144,
+      "min": 0.0,
+      "max": 1.0
+    },
+    "behavior_type_3_ratio": {
+      "mean": 0.05805795770452151,
+      "std": 0.22260085631045304,
+      "min": 0.0,
+      "max": 1.0
+    },
+    "behavior_type_4_ratio": {
+      "mean": 0.08219184456494197,
+      "std": 0.2621628147070542,
+      "min": 0.0,
+      "max": 1.0
+    },
+    "behavior_type_5_ratio": {
+      "mean": 0.06960883156145295,
+      "std": 0.24248812645021928,
+      "min": 0.0,
+      "max": 1.0
+    },
+    "behavior_type_6_ratio": {
+      "mean": 0.14251078123436203,
+      "std": 0.33638444453107663,
+      "min": 0.0,
+      "max": 1.0
+    },
+    "relation_type_0_ratio": {
+      "mean": 0.035059550500589204,
+      "std": 0.1744948071250759,
+      "min": 0.0,
+      "max": 1.0
+    },
+    "relation_type_1_ratio": {
+      "mean": 0.03418473964977657,
+      "std": 0.1722107178347078,
+      "min": 0.0,
+      "max": 1.0
+    },
+    "relation_type_2_ratio": {
+      "mean": 0.03551160206816012,
+      "std": 0.17547419120588906,
+      "min": 0.0,
+      "max": 1.0
+    },
+    "relation_type_3_ratio": {
+      "mean": 0.03326469499604121,
+      "std": 0.17002152247879407,
+      "min": 0.0,
+      "max": 1.0
+    },
+    "relation_type_4_ratio": {
+      "mean": 0.03339167524534347,
+      "std": 0.17032286934730345,
+      "min": 0.0,
+      "max": 1.0
+    },
+    "relation_type_5_ratio": {
+      "mean": 0.03598857052720207,
+      "std": 0.17664559368820545,
+      "min": 0.0,
+      "max": 1.0
+    },
+    "actions_per_content": {
+      "mean": 0.3533194206401289,
+      "std": 0.4780015071153738,
+      "min": 0.0,
+      "max": 1.2857142857142858
+    },
+    "behavior_entropy": {
+      "mean": 0.05570310776508641,
+      "std": 0.23582306823349208,
+      "min": 0.0,
+      "max": 2.2359263506290326
+    },
+    "top_behavior_ratio": {
+      "mean": 0.32684979691613786,
+      "std": 0.4547390237672083,
+      "min": 0.0,
+      "max": 1.0
+    },
+    "target_repeat_rate": {
+      "mean": 0.35332067017858165,
+      "std": 0.4780040138242603,
+      "min": 0.0,
+      "max": 2.0
+    },
+    "behavior_concentration": {
+      "mean": 0.14785683081945286,
+      "std": 0.2175308502456822,
+      "min": 0.0,
+      "max": 5.489889697333535
+    },
+    "relation_diversity": {
+      "mean": 0.2531146527109396,
+      "std": 0.5006716978381154,
+      "min": 0.0,
+      "max": 6.0
+    }
+  }
+}
