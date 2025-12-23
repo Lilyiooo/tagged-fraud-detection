@@ -1,0 +1,40 @@
+# macOS
+.DS_Store
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Logs
+*.log
+
+# Project outputs / artifacts
+outputs/
+
+# Data (large / generated)
+data/
+
+# Common artifacts
+*.parquet
+*.pkl
+*.pt
+*.pth
+*.onnx
+
+# IDE
+.vscode/
+.idea/
